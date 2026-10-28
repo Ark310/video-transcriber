@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.7.1
+torchaudio==2.7.1
+faster-whisper
+pyannote.audio==3.3.2
+# pyannote 3.3 passes use_auth_token, which huggingface_hub 1.0 removed
+huggingface_hub<1.0
+# pyannote imports it at load time but does not declare it
+matplotlib
