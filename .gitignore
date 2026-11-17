@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# Media and transcripts never belong here (recordings are private)
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.wmv
+*.webm
+*.m4v
+*.wav
+*.mp3
+*.srt
+*.vtt
+*.docx
+*.png
+transcripts/
+.transcription-work/
+output/
+
+# Local config / secrets
+.env
+*.env
+settings.json
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
