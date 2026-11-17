@@ -11,6 +11,10 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Built with Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-D97757?logo=anthropic&logoColor=white)
 
+<!-- showcase:banner:start -->
+> 🧭 Part of **Abdul Raqeeb Khatri's portfolio**: [📂 Hub](https://github.com/Ark310/portfolio) · [🌐 Site](https://ark310.github.io) · [💼 Experience](https://github.com/Ark310/experience)
+<!-- showcase:banner:end -->
+
 ## Overview
 
 Training and product-walkthrough recordings need subtitles and searchable transcripts. Cloud tools such as the meeting platform's auto-transcript send the recording off the machine and still make mistakes. Plain Whisper is accurate most of the time, but now and then it **hallucinates**: on a long pause or a stretch of UI clicking it can loop a phrase or invent a sentence, often stamping each line with a suspicious exactly-one-second duration.
@@ -18,6 +22,20 @@ Training and product-walkthrough recordings need subtitles and searchable transc
 Video Transcriber is a small desktop app that keeps everything local. It queues every video in a folder, transcribes each one with Whisper large-v3 on the GPU, re-decodes only the spans that look hallucinated, labels speakers with pyannote, and writes `<video>.srt` beside the video. Nothing else is written to the video folder.
 
 It started as a one-day experiment ([`accuracy-test/`](accuracy-test/)) that measured local Whisper against the Teams transcript of the same recording. The repair step exists because of what that experiment found.
+
+<!-- showcase:why-impact:start -->
+## 💡 Why I Built It
+
+Training and walkthrough recordings needed accurate subtitles, but cloud transcription sends recordings off the machine and still makes mistakes. Plain local Whisper was close, but now and then it hallucinated looping or invented lines. I wanted a tool that keeps everything local and catches those spans by itself.
+
+## 📈 Impact
+
+- Word accuracy against the Teams transcript of a 13-minute walkthrough went from **92.5 to 95.5** after the repair step, and WER from 7.5% to 4.5%.
+- Repairing the hallucinated span cut extra (inserted) words from **79 to 19**.
+- Runs fully on a local 8 GB GPU (Whisper and pyannote take turns on the card). Only `<video>.srt` is ever written next to a video, and **12** unit tests cover the repair and speaker logic.
+
+`95.5 word accuracy vs Teams` · `WER 7.5% → 4.5%`
+<!-- showcase:why-impact:end -->
 
 ## Features
 
@@ -146,6 +164,14 @@ Designed and built by Abdul Raqeeb Khatri, with Claude Code and Codex as AI pair
 ## License
 
 MIT, see [LICENSE](LICENSE). The models have their own licences: Whisper is MIT, and the pyannote models are gated on Hugging Face under their own terms.
+
+<!-- showcase:footer:start -->
+---
+
+<p align="center"><a href="https://github.com/Ark310/portfolio">← Back to the portfolio hub</a> · <a href="https://ark310.github.io">Interactive site</a> · <a href="https://github.com/Ark310/experience">Experience</a></p>
+
+**Related projects:** [YouTube Video Downloader](https://github.com/Ark310/youtube-video-downloader) · [Read AI Meeting Downloader](https://github.com/Ark310/readai-meeting-downloader) · [Enterprise Knowledge Platform](https://github.com/Ark310/enterprise-knowledge-platform)
+<!-- showcase:footer:end -->
 
 ## Author
 
